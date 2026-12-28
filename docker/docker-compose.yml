@@ -1,0 +1,13 @@
+services:
+  splatforge:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile.gpu
+    ports: ["8000:8000"]
+    volumes:
+      - ../checkpoints:/app/checkpoints
+      - ../output:/app/output
+    deploy:
+      resources:
+        reservations:
+          devices: [{ driver: nvidia, count: 1, capabilities: [gpu] }]

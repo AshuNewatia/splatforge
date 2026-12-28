@@ -1,0 +1,6 @@
+.git
+.venv
+venv
+output
+checkpoints
+**/__pycache__

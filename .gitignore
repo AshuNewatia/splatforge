@@ -1,0 +1,27 @@
+# Runtime outputs, weights and fetched code
+output/*
+!output/.gitkeep
+outputs/
+checkpoints/*
+!checkpoints/.gitkeep
+third_party/
+*.safetensors
+*.ckpt
+*.pt
+*.pth
+*.ply
+*.spz
+!frontend/gallery/*.spz
+
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.env
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/

@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SplatForge 3D viewer</title>
+    <link rel="stylesheet" href="styles.css" />
+    <script type="importmap">
+      {
+        "imports": {
+          "three": "https://cdn.jsdelivr.net/npm/three@0.180.0/build/three.module.js",
+          "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.180.0/examples/jsm/",
+          "@sparkjsdev/spark": "https://sparkjs.dev/releases/spark/2.4.0/spark.module.js"
+        }
+      }
+    </script>
+  </head>
+  <body>
+    <main id="stage" aria-label="3D view. Drag to rotate, scroll or pinch to zoom."></main>
+    <aside id="ui">
+      <h1>SplatForge</h1>
+      <form id="form">
+        <label for="prompt-input">Describe an object</label>
+        <input id="prompt-input" type="text" maxlength="300" placeholder="a clay diya oil lamp" />
+        <label for="image-input">Or upload a photo</label>
+        <input id="image-input" type="file" accept="image/png,image/jpeg,image/webp" />
+        <label for="route-select">Method</label>
+        <select id="route-select">
+          <option value="lgm">Route A: LGM (fast)</option>
+          <option value="gsplat">Route B: gsplat (sharp)</option>
+        </select>
+        <button id="generate-btn" type="submit">Generate</button>
+      </form>
+      <progress id="progress" max="1" value="0" hidden></progress>
+      <p id="status" role="status">Loading sample…</p>
+      <p class="actions">
+        <button id="flip-btn" type="button">Turn upside down</button>
+        <a id="download-spz" download hidden>Download .spz</a>
+        <a id="download-ply" download hidden>Download .ply</a>
+      </p>
+      <ul id="gallery"></ul>
+    </aside>
+    <script type="module" src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+# Linux + CUDA only, Python 3.10. Install torch for your CUDA version FIRST (see README).
+-r backend/requirements.txt
+diffusers
+transformers
+accelerate
+safetensors
+pillow
+rembg[gpu]
+gsplat
+torchmetrics
+lpips
+# LGM
+tyro
+kiui>=0.2.3
+einops
+plyfile
+roma
+scipy
+# MV-Adapter
+peft
+omegaconf
+timm
+kornia
+sentencepiece
+opencv-python-headless
