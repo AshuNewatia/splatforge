@@ -1,5 +1,13 @@
 [
  {
+  "title": "Teapot (route A)",
+  "file": "teapot_lgm.spz"
+ },
+ {
+  "title": "Teapot (A + B)",
+  "file": "teapot_ab.spz"
+ },
+ {
   "title": "Placeholder 1",
   "file": "sample1.spz"
  },
