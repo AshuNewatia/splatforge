@@ -42,3 +42,16 @@ def reconstruct_lgm(views: Views, out_ply: Path) -> None:
     with torch.no_grad(), torch.autocast("cuda", dtype=torch.float16):
         gaussians = model.forward_gaussians(x)
     model.gs.save_ply(gaussians, str(out_ply))
+    rotate_y90(out_ply)
+
+
+def rotate_y90(path: Path) -> None:
+    """Turn LGM's splats 90 degrees about Y so the front matches cameras.py azimuth 0."""
+    from reconstruction.splat_io import read_ply, write_ply
+    g = read_ply(path)
+    x, y, z = g.means.T
+    g.means = np.stack([z, y, -x], axis=1)
+    w, i, j, k = g.quats.T
+    c = np.float32(np.sqrt(0.5))
+    g.quats = c * np.stack([w - j, i + k, j + w, k - i], axis=1)
+    write_ply(g, path)
